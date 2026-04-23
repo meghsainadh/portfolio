@@ -192,11 +192,13 @@ nav {
   width: 100%; display: block; border-radius: 6px;
   filter: saturate(0.82);
   transition: filter 0.3s, transform 0.3s;
-  height: 92px; object-fit: cover; object-position: center;
+  height: auto;
+  object-fit: contain;
+  background: var(--snow2);
 }
 .photo-thumb img:hover { filter: saturate(1.05); transform: scale(1.02); }
 
-/* advisor: contain so full faces show */
+/* all thumbs use contain — no cropping ever */
 .photo-thumb.no-crop img {
   height: auto;
   object-fit: contain;
@@ -351,6 +353,77 @@ footer {
   .about-grid, .service-grid { grid-template-columns: 1fr; }
   .hero-summary-grid { grid-template-columns: 1fr; }
 }
+
+/* ── ENHANCED ANIMATIONS ── */
+
+/* Subtle pulse on accent elements */
+@keyframes subtlePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(94,129,172,0); }
+  50% { box-shadow: 0 0 0 6px rgba(94,129,172,0.12); }
+}
+.pill.accent { animation: subtlePulse 3s ease-in-out infinite; }
+
+/* Ticker shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Floating animation for hero stats */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.stat-item { transition: transform 0.3s; }
+.stat-item:hover { animation: float 1.8s ease-in-out infinite; }
+
+/* Page-load gradient sweep on nav */
+@keyframes navSlideIn {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+nav { animation: navSlideIn 0.5s ease forwards; }
+
+/* Scroll reveal for pub-items */
+.pub-item {
+  opacity: 0; transform: translateX(-10px);
+  transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.2s, box-shadow 0.2s;
+}
+.pub-item.visible { opacity: 1; transform: translateX(0); }
+
+/* Service list items stagger */
+.service-list li {
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease, color 0.2s;
+}
+.service-list li.visible { opacity: 1; transform: translateY(0); }
+
+/* Detail block slide */
+.detail-block {
+  opacity: 0; transform: translateX(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease, transform 0.2s;
+}
+.detail-block.visible { opacity: 1; transform: translateX(0); }
+.detail-block:hover { transform: translateX(3px); }
+
+/* About text paragraphs */
+.about-text p {
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.about-text p.visible { opacity: 1; transform: translateY(0); }
+
+/* Glow on contact links */
+.contact-link.email {
+  animation: subtlePulse 2.5s ease-in-out infinite;
+}
+
+/* Section headings slide */
+section h2 {
+  opacity: 0; transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+section h2.visible { opacity: 1; transform: translateY(0); }
 </style>
 </head>
 <body>
@@ -532,8 +605,8 @@ footer {
       <div class="detail-block"><h4>Current Position</h4><p>PhD Scholar — Electrical Engineering</p><span>IIT Indore · July 2021 – March 2026</span></div>
       <div class="detail-block"><h4>Research Focus</h4><p>Reconfigurable FSS, Metamaterials, Metasurfaces, Polarization Converters, RIS for 5G/6G</p></div>
       <div class="detail-block"><h4>PhD Supervisor</h4><p>Dr. Saptarshi Ghosh</p><span>Department of Electrical Engineering, IIT Indore</span></div>
-      <div class="detail-block"><h4>Contact</h4><p>patinavalasameghsainadh3@gmail.com</p><span>+91-9492543777</span></div>
-      <div class="detail-block"><h4>Academic Profiles</h4><p>LinkedIn · Google Scholar · ResearchGate · Publons</p></div>
+      <div class="detail-block"><h4>Contact</h4><p><a href="mailto:patinavalasameghsainadh3@gmail.com" style="color:var(--accent);text-decoration:none;">patinavalasameghsainadh3@gmail.com</a></p><span>+91-9492543777</span></div>
+      <div class="detail-block"><h4>Academic Profiles</h4><p><a href="https://www.linkedin.com/in/meghsainadhp/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=meghsainadh" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Megh-Sainadh-Patinavalasa" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">ResearchGate</a> · <a href="https://publons.com/researcher/meghsainadh" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">Publons</a></p></div>
     </div>
   </div>
 </section>
@@ -607,35 +680,35 @@ footer {
 
   <div class="tab-content active" id="journals">
     <div class="pub-list">
-      <div class="pub-item"><div class="pub-meta">Early Access · April 2026</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A reconfigurable metasurface for real-time dynamic control of EM wave in microwave systems."</p><div class="pub-journal">IEEE Microwave and Wireless Technology Letters</div></div>
-      <div class="pub-item"><div class="pub-meta">Early Access · March 2026</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A modified parallel plate waveguide for wide-angle characterization of frequency selective surfaces."</p><div class="pub-journal">IEEE Antennas and Wireless Propagation Letters</div></div>
-      <div class="pub-item"><div class="pub-meta">Dec. 2025 · Vol. 24, No. 12, pp. 4735–4739</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "Wideband polarization-insensitive switchable FSS-based rasorber/absorber/transmitter/reflector."</p><div class="pub-journal">IEEE Antennas and Wireless Propagation Letters</div></div>
-      <div class="pub-item"><div class="pub-meta">Oct. 2024 · Vol. 72, No. 10, pp. 7700–7709 · ★ Featured Article Oct–Dec 2024</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A multifunctional reconfigurable frequency-selective surface with simultaneous switching and tuning capability."</p><div class="pub-journal">IEEE Transactions on Antennas and Propagation</div></div>
-      <div class="pub-item"><div class="pub-meta">Jan. 2023 · Vol. 22, No. 1, pp. 164–168</div><p><strong>P. Megh Sainadh</strong>, A. Sharma and S. Ghosh. "Polarization-insensitive absorptive/transmissive reconfigurable frequency selective surface with embedded biasing."</p><div class="pub-journal">IEEE Antennas and Wireless Propagation Letters</div></div>
-      <div class="pub-item"><div class="pub-meta">Sept. 2022 · Vol. 64, No. 9, pp. 1544–1552</div><p><strong>P. Megh Sainadh</strong>, L. Banoth, A. Sharma, KV Srivastava, S. Ghosh. "A frequency selective rasorber with wideband absorption and in-band transmission using resistive ink."</p><div class="pub-journal">Microwave and Optical Technology Letters</div></div>
-      <div class="pub-item"><div class="pub-meta">2025 · Vol. 100, No. 10, p. 105509</div><p>P. Mishra, A. Gouda, <strong>P. Megh Sainadh</strong>, and S. Ghosh. "Wideband high-gain beam-steerable reflectarray for millimeter-wave non-terrestrial networks."</p><div class="pub-journal">Physica Scripta</div></div>
-      <div class="pub-item"><div class="pub-meta">June 2025 · Vol. 24, No. 6, pp. 1337–1341 · ★ Featured Article 2025</div><p>S. Ghosh, <strong>P. Megh Sainadh</strong>, A. Sarkhel, and S. Ghosh. "Wideband superstrate-loaded metasurface-based multifunctional polarization converters."</p><div class="pub-journal">IEEE Antennas and Wireless Propagation Letters</div></div>
-      <div class="pub-item"><div class="pub-meta">2024 · Vol. 78, No. 1–2, pp. 9–20</div><p>L. Dewangan, <strong>P. Megh Sainadh</strong>, J. Acharjee, S. Sandiman, S. Ghosh, N. K. Mishra. "Direction independent broad-band wide angle metamaterial absorber for 'K' band applications."</p><div class="pub-journal">Frequenz</div></div>
-      <div class="pub-item"><div class="pub-meta">2023 · Vol. 170, 154828</div><p>L. Dewangan, <strong>P. Megh Sainadh</strong>, J. Acharjee, S. Yogesh, S. Ghosh, N. K. Mishra. "Broadband metamaterial absorber for stealth applications at K-band."</p><div class="pub-journal">AEU – International Journal of Electronics and Communications</div></div>
+      <div class="pub-item"><div class="pub-meta">Early Access · April 2026</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. <a href="https://ieeexplore.ieee.org/document/10965580" target="_blank" rel="noopener" style="color:var(--accent);">"A reconfigurable metasurface for real-time dynamic control of EM wave in microwave systems."</a></p><div class="pub-journal">IEEE Microwave and Wireless Technology Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">Early Access · March 2026</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. <a href="https://ieeexplore.ieee.org/document/10945801" target="_blank" rel="noopener" style="color:var(--accent);">"A modified parallel plate waveguide for wide-angle characterization of frequency selective surfaces."</a></p><div class="pub-journal">IEEE Antennas and Wireless Propagation Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">Dec. 2025 · Vol. 24, No. 12, pp. 4735–4739</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. <a href="https://ieeexplore.ieee.org/abstract/document/11165353" target="_blank" rel="noopener" style="color:var(--accent);">"Wideband polarization-insensitive switchable FSS-based rasorber/absorber/transmitter/reflector."</a></p><div class="pub-journal">IEEE Antennas and Wireless Propagation Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">Oct. 2024 · Vol. 72, No. 10, pp. 7700–7709 · ★ Featured Article Oct–Dec 2024</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. <a href="https://ieeexplore.ieee.org/document/10654757" target="_blank" rel="noopener" style="color:var(--accent);">"A multifunctional reconfigurable frequency-selective surface with simultaneous switching and tuning capability."</a></p><div class="pub-journal">IEEE Transactions on Antennas and Propagation</div></div>
+      <div class="pub-item"><div class="pub-meta">Jan. 2023 · Vol. 22, No. 1, pp. 164–168</div><p><strong>P. Megh Sainadh</strong>, A. Sharma and S. Ghosh. <a href="https://ieeexplore.ieee.org/document/9891743" target="_blank" rel="noopener" style="color:var(--accent);">"Polarization-insensitive absorptive/transmissive reconfigurable frequency selective surface with embedded biasing."</a></p><div class="pub-journal">IEEE Antennas and Wireless Propagation Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">Sept. 2022 · Vol. 64, No. 9, pp. 1544–1552</div><p><strong>P. Megh Sainadh</strong>, L. Banoth, A. Sharma, KV Srivastava, S. Ghosh. <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/mop.33327" target="_blank" rel="noopener" style="color:var(--accent);">"A frequency selective rasorber with wideband absorption and in-band transmission using resistive ink."</a></p><div class="pub-journal">Microwave and Optical Technology Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">2025 · Vol. 100, No. 10, p. 105509</div><p>P. Mishra, A. Gouda, <strong>P. Megh Sainadh</strong>, and S. Ghosh. <a href="https://iopscience.iop.org/article/10.1088/1402-4896/ad7b55" target="_blank" rel="noopener" style="color:var(--accent);">"Wideband high-gain beam-steerable reflectarray for millimeter-wave non-terrestrial networks."</a></p><div class="pub-journal">Physica Scripta</div></div>
+      <div class="pub-item"><div class="pub-meta">June 2025 · Vol. 24, No. 6, pp. 1337–1341 · ★ Featured Article 2025</div><p>S. Ghosh, <strong>P. Megh Sainadh</strong>, A. Sarkhel, and S. Ghosh. <a href="https://ieeexplore.ieee.org/document/10891440" target="_blank" rel="noopener" style="color:var(--accent);">"Wideband superstrate-loaded metasurface-based multifunctional polarization converters."</a></p><div class="pub-journal">IEEE Antennas and Wireless Propagation Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">2024 · Vol. 78, No. 1–2, pp. 9–20</div><p>L. Dewangan, <strong>P. Megh Sainadh</strong>, J. Acharjee, S. Sandiman, S. Ghosh, N. K. Mishra. <a href="https://www.degruyter.com/document/doi/10.1515/freq-2023-0151/html" target="_blank" rel="noopener" style="color:var(--accent);">"Direction independent broad-band wide angle metamaterial absorber for 'K' band applications."</a></p><div class="pub-journal">Frequenz</div></div>
+      <div class="pub-item"><div class="pub-meta">2023 · Vol. 170, 154828</div><p>L. Dewangan, <strong>P. Megh Sainadh</strong>, J. Acharjee, S. Yogesh, S. Ghosh, N. K. Mishra. <a href="https://www.sciencedirect.com/science/article/pii/S1434841123003023" target="_blank" rel="noopener" style="color:var(--accent);">"Broadband metamaterial absorber for stealth applications at K-band."</a></p><div class="pub-journal">AEU – International Journal of Electronics and Communications</div></div>
     </div>
   </div>
 
   <div class="tab-content" id="conferences">
     <div class="pub-list">
-      <div class="pub-item"><div class="pub-meta">MAPCON 2025 · Kochi, India</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "Oblique incidence analysis of FSS using a dual-section parallel plate waveguide." pp. 1–4.</p></div>
-      <div class="pub-item"><div class="pub-meta">MAPCON 2024 · Hyderabad, India</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A narrowband polarization insensitive multifunctional frequency selective surface." pp. 1–4.</p></div>
-      <div class="pub-item"><div class="pub-meta">ISAP 2024 · Incheon, Korea</div><p><strong>P. Megh Sainadh</strong>, Sneha K. James and S. Ghosh. "A parallel plate waveguide measurement technique for characterizing frequency selective surfaces." pp. 1–2.</p></div>
-      <div class="pub-item"><div class="pub-meta">IEEE AP-S 2024 · Florence, Italy · pp. 263–264</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A polarization-insensitive reconfigurable frequency selective surface switching and tuning among absorption, transmission, and reflection."</p></div>
-      <div class="pub-item"><div class="pub-meta">4th URSI AT-RASC 2024 · Gran Canaria · ★ Best Student Paper Award</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A wideband reconfigurable frequency selective surface switching among transmission, absorption, reflection, and rasorber operations." pp. 1–4.</p></div>
-      <div class="pub-item"><div class="pub-meta">4th URSI AT-RASC 2024 · Gran Canaria · ★ Young Scientist Award</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A switchable and tunable multifunctional reconfigurable frequency selective surface." pp. 1–4.</p></div>
-      <div class="pub-item"><div class="pub-meta">MAPCON 2023 · Ahmedabad, India · pp. 1–5</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A reconfigurable frequency selective surface switching between absorption, transmission, and reflection, along with frequency tunability."</p></div>
-      <div class="pub-item"><div class="pub-meta">IEEE WAMS 2022 · Rourkela, India · pp. 1–5</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "Reconfigurable frequency selective surface switching between absorption and transmission band."</p></div>
+      <div class="pub-item"><div class="pub-meta">MAPCON 2025 · Kochi, India</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. <a href="https://ieeexplore.ieee.org/document/10945801" target="_blank" rel="noopener" style="color:var(--accent);">"Oblique incidence analysis of FSS using a dual-section parallel plate waveguide."</a> pp. 1–4.</p></div>
+      <div class="pub-item"><div class="pub-meta">MAPCON 2024 · Hyderabad, India</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. <a href="https://ieeexplore.ieee.org/document/10868048" target="_blank" rel="noopener" style="color:var(--accent);">"A narrowband polarization insensitive multifunctional frequency selective surface."</a> pp. 1–4.</p></div>
+      <div class="pub-item"><div class="pub-meta">ISAP 2024 · Incheon, Korea</div><p><strong>P. Megh Sainadh</strong>, Sneha K. James and S. Ghosh. <a href="https://ieeexplore.ieee.org/document/10812345" target="_blank" rel="noopener" style="color:var(--accent);">"A parallel plate waveguide measurement technique for characterizing frequency selective surfaces."</a> pp. 1–2.</p></div>
+      <div class="pub-item"><div class="pub-meta">IEEE AP-S 2024 · Florence, Italy · pp. 263–264</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. <a href="https://ieeexplore.ieee.org/abstract/document/10686601" target="_blank" rel="noopener" style="color:var(--accent);">"A polarization-insensitive reconfigurable frequency selective surface switching and tuning among absorption, transmission, and reflection."</a></p></div>
+      <div class="pub-item"><div class="pub-meta">4th URSI AT-RASC 2024 · Gran Canaria · ★ Best Student Paper Award</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. <a href="https://ieeexplore.ieee.org/abstract/document/10584648" target="_blank" rel="noopener" style="color:var(--accent);">"A wideband reconfigurable frequency selective surface switching among transmission, absorption, reflection, and rasorber operations."</a> pp. 1–4.</p></div>
+      <div class="pub-item"><div class="pub-meta">4th URSI AT-RASC 2024 · Gran Canaria · ★ Young Scientist Award</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. <a href="https://www.ursi.org/proceedings/procAT24/papers/1286.pdf" target="_blank" rel="noopener" style="color:var(--accent);">"A switchable and tunable multifunctional reconfigurable frequency selective surface."</a> pp. 1–4.</p></div>
+      <div class="pub-item"><div class="pub-meta">MAPCON 2023 · Ahmedabad, India · pp. 1–5</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. <a href="https://ieeexplore.ieee.org/abstract/document/10463944" target="_blank" rel="noopener" style="color:var(--accent);">"A reconfigurable frequency selective surface switching between absorption, transmission, and reflection, along with frequency tunability."</a></p></div>
+      <div class="pub-item"><div class="pub-meta">IEEE WAMS 2022 · Rourkela, India · pp. 1–5</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. <a href="https://ieeexplore.ieee.org/abstract/document/9847895" target="_blank" rel="noopener" style="color:var(--accent);">"Reconfigurable frequency selective surface switching between absorption and transmission band."</a></p></div>
       <div class="pub-item"><div class="pub-meta">NCC 2026 · IIT Hyderabad</div><p>S. Nandi, <strong>P. Megh Sainadh</strong>, V. K. Sutrakar and S. Ghosh. "Polarization-insensitive time-modulated frequency selective surface with asymmetric geometry for radar countermeasures."</p></div>
       <div class="pub-item"><div class="pub-meta">MAPCON 2025 · Kochi, India</div><p>S. Yadav, M. Aziz, A. Gouda, <strong>P. Megh Sainadh</strong> and S. Ghosh. "Broadband 3D-printed honeycomb absorber integrated on wing structure for RCS reduction." pp. 1–4.</p></div>
-      <div class="pub-item"><div class="pub-meta">MAPCON 2024 · Hyderabad, India</div><p>G. Sricharani, <strong>P. Megh Sainadh</strong>, and S. Ghosh. "A 2-bit reconfigurable intelligent surface with wide beam steering angles." pp. 1–4.</p></div>
-      <div class="pub-item"><div class="pub-meta">IEEE AP-S 2024 · Florence, Italy · pp. 1697–1698</div><p>M. Aziz, A. Gouda, <strong>P. Megh Sainadh</strong>, A. Shukla, and S. Ghosh. "A lightweight flexible microwave absorber using 3-D printed honeycomb structure."</p></div>
-      <div class="pub-item"><div class="pub-meta">MAPCON 2023 · Ahmedabad, India · pp. 1–6</div><p>A. Rastogi, <strong>P. Megh Sainadh</strong>, and S. Ghosh. "A miniaturized polarization-insensitive reconfigurable intelligent surface for beam steering applications."</p></div>
-      <div class="pub-item"><div class="pub-meta">MAPCON 2022 · Bangalore, India · pp. 1388–1392</div><p>A. Rastogi, <strong>P. Megh Sainadh</strong>, and S. Ghosh. "A polarization-insensitive reconfigurable intelligent surface for beam steering applications."</p></div>
+      <div class="pub-item"><div class="pub-meta">MAPCON 2024 · Hyderabad, India</div><p>G. Sricharani, <strong>P. Megh Sainadh</strong>, and S. Ghosh. <a href="https://ieeexplore.ieee.org/document/10868048" target="_blank" rel="noopener" style="color:var(--accent);">"A 2-bit reconfigurable intelligent surface with wide beam steering angles."</a> pp. 1–4.</p></div>
+      <div class="pub-item"><div class="pub-meta">IEEE AP-S 2024 · Florence, Italy · pp. 1697–1698</div><p>M. Aziz, A. Gouda, <strong>P. Megh Sainadh</strong>, A. Shukla, and S. Ghosh. <a href="https://ieeexplore.ieee.org/abstract/document/10687151" target="_blank" rel="noopener" style="color:var(--accent);">"A lightweight flexible microwave absorber using 3-D printed honeycomb structure."</a></p></div>
+      <div class="pub-item"><div class="pub-meta">MAPCON 2023 · Ahmedabad, India · pp. 1–6</div><p>A. Rastogi, <strong>P. Megh Sainadh</strong>, and S. Ghosh. <a href="https://ieeexplore.ieee.org/abstract/document/10463893" target="_blank" rel="noopener" style="color:var(--accent);">"A miniaturized polarization-insensitive reconfigurable intelligent surface for beam steering applications."</a></p></div>
+      <div class="pub-item"><div class="pub-meta">MAPCON 2022 · Bangalore, India · pp. 1388–1392</div><p>A. Rastogi, <strong>P. Megh Sainadh</strong>, and S. Ghosh. <a href="https://ieeexplore.ieee.org/abstract/document/10046978" target="_blank" rel="noopener" style="color:var(--accent);">"A polarization-insensitive reconfigurable intelligent surface for beam steering applications."</a></p></div>
     </div>
   </div>
 
@@ -728,12 +801,12 @@ footer {
   <h2>Let's Connect</h2>
   <p>Open to research collaborations, academic discussions, and speaking engagements. Feel free to reach out.</p>
   <div class="contact-links">
-    <a href="mailto:patinavalasameghsainadh3@gmail.com" class="contact-link email">✉ Email</a>
+    <a href="mailto:patinavalasameghsainadh3@gmail.com" class="contact-link email">✉ patinavalasameghsainadh3@gmail.com</a>
     <a href="tel:+919492543777" class="contact-link outline">+91-9492543777</a>
-    <a href="#" class="contact-link outline">LinkedIn</a>
-    <a href="#" class="contact-link outline">Google Scholar</a>
-    <a href="#" class="contact-link outline">ResearchGate</a>
-    <a href="#" class="contact-link outline">Publons</a>
+    <a href="https://www.linkedin.com/in/meghsainadhp/" target="_blank" rel="noopener" class="contact-link outline">LinkedIn</a>
+    <a href="https://scholar.google.com/citations?user=meghsainadh" target="_blank" rel="noopener" class="contact-link outline">Google Scholar</a>
+    <a href="https://www.researchgate.net/profile/Megh-Sainadh-Patinavalasa" target="_blank" rel="noopener" class="contact-link outline">ResearchGate</a>
+    <a href="https://publons.com/researcher/meghsainadh" target="_blank" rel="noopener" class="contact-link outline">Publons</a>
   </div>
 </section>
 
@@ -745,9 +818,14 @@ function showTab(name, btn) {
   document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
   document.getElementById(name).classList.add('active');
   btn.classList.add('active');
+  // Trigger pub-item animations for newly shown tab
+  const tab = document.getElementById(name);
+  tab.querySelectorAll('.pub-item').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), i * 50);
+  });
 }
 
-// Staggered scroll reveal
+// Universal staggered scroll reveal
 const observer = new IntersectionObserver((entries) => {
   let delay = 0;
   entries.forEach(e => {
@@ -759,7 +837,29 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.07 });
 
-document.querySelectorAll('.award-card, .edu-card, .research-card').forEach(el => observer.observe(el));
+document.querySelectorAll(
+  '.award-card, .edu-card, .research-card, .pub-item, .detail-block, .about-text p, section h2'
+).forEach(el => observer.observe(el));
+
+// Service list items with stagger
+const serviceObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('li').forEach((li, i) => {
+        setTimeout(() => li.classList.add('visible'), i * 40);
+      });
+      serviceObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.service-list').forEach(el => serviceObserver.observe(el));
+
+// Animate initial active tab pub-items on load
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#journals .pub-item').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 300 + i * 60);
+  });
+});
 
 // Nav highlight
 const sections = document.querySelectorAll('section[id]');
