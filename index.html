@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patinavalasa Megh Sainadh — Researcher & PhD Scholar</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300;400;500;700&display=swap');
+
+:root {
+  --snow1: #d8dee9;
+  --snow2: #e5e9f0;
+  --snow3: #eceff4;
+  --dark: #2e3440;
+  --mid: #434c5e;
+  --muted: #677192;
+  --accent: #5e81ac;
+  --accent2: #81a1c1;
+  --white: #ffffff;
+  --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--snow3);
+  color: var(--dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(236,239,244,0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--snow1);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%; height: 56px;
+}
+.nav-logo {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--dark);
+}
+.nav-links { display: flex; gap: 1.8rem; list-style: none; }
+.nav-links a {
+  font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; color: var(--muted); transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  padding: 80px 5% 60px;
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  gap: 3rem;
+  align-items: center;
+  background: var(--snow3);
+}
+
+/* LEFT CONTENT */
+.hero-left { display: flex; flex-direction: column; }
+
+.hero-top-row {
+  display: flex; align-items: center; gap: 1.4rem; margin-bottom: 1.5rem;
+  opacity: 0; transform: translateY(14px);
+  animation: fadeUp 0.6s 0.1s ease forwards;
+}
+
+/* circular profile photo */
+.profile-circle {
+  width: 68px; height: 68px; border-radius: 50%;
+  overflow: hidden; flex-shrink: 0;
+  border: 2.5px solid var(--accent2);
+  box-shadow: 0 0 0 4px var(--snow2);
+}
+.profile-circle img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center top;
+  display: block;
+}
+
+.hero-tag {
+  font-size: 0.63rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); font-weight: 600; margin-bottom: 0.25rem;
+}
+.hero-name {
+  font-size: clamp(1.55rem, 2.8vw, 2.3rem);
+  font-weight: 700; color: var(--dark);
+  letter-spacing: -0.01em; line-height: 1.15;
+}
+.hero-name span { font-weight: 300; color: var(--accent); }
+
+.hero-tagline {
+  font-size: 0.875rem; color: var(--muted); line-height: 1.8;
+  max-width: 600px; margin-bottom: 1.5rem;
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.6s 0.25s ease forwards;
+}
+
+/* pills */
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem;
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.6s 0.38s ease forwards;
+}
+.pill {
+  font-size: 0.67rem; letter-spacing: 0.05em; padding: 0.25rem 0.7rem;
+  border-radius: 20px; background: var(--snow2);
+  border: 1px solid var(--snow1); color: var(--mid);
+  font-family: var(--font);
+}
+.pill.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* stats */
+.hero-stats {
+  display: flex; gap: 2rem; margin-bottom: 1.5rem;
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.6s 0.48s ease forwards;
+}
+.stat-num {
+  font-size: 1.6rem; font-weight: 700; color: var(--dark);
+  display: block; line-height: 1;
+}
+.stat-label {
+  font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-top: 0.15rem; display: block;
+}
+
+/* summary cards */
+.hero-summary-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.6rem;
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.6s 0.58s ease forwards;
+}
+.sum-card {
+  background: var(--snow2); border-radius: 6px; padding: 0.8rem 1rem;
+  border-left: 2px solid var(--accent);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.sum-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(94,129,172,0.1); }
+.sum-card-label {
+  font-size: 0.57rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent2); font-weight: 700; margin-bottom: 0.2rem;
+}
+.sum-card-val { font-size: 0.8rem; color: var(--dark); font-weight: 500; line-height: 1.4; }
+.sum-card-sub { font-size: 0.7rem; color: var(--muted); margin-top: 0.12rem; }
+
+/* CTAs */
+.hero-ctas {
+  display: flex; gap: 0.7rem; flex-wrap: wrap;
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.6s 0.68s ease forwards;
+}
+.btn {
+  padding: 0.55rem 1.2rem; font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; font-weight: 600; text-decoration: none;
+  border-radius: 3px; transition: all 0.2s; cursor: pointer; border: none;
+  font-family: var(--font); display: inline-block;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--mid); }
+.btn-secondary { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.btn-secondary:hover { background: var(--accent); color: #fff; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── PHOTO COLUMN RIGHT — no labels ── */
+.hero-photos {
+  display: flex; flex-direction: column; gap: 0.45rem; align-self: center;
+}
+.photo-thumb {
+  width: 100%; border-radius: 6px; overflow: hidden;
+  opacity: 0; transform: translateX(14px);
+}
+.photo-thumb:nth-child(1) { animation: fadeRight 0.6s 0.3s ease forwards; }
+.photo-thumb:nth-child(2) { animation: fadeRight 0.6s 0.42s ease forwards; }
+.photo-thumb:nth-child(3) { animation: fadeRight 0.6s 0.52s ease forwards; }
+.photo-thumb:nth-child(4) { animation: fadeRight 0.6s 0.62s ease forwards; }
+.photo-thumb:nth-child(5) { animation: fadeRight 0.6s 0.72s ease forwards; }
+
+@keyframes fadeRight {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.photo-thumb img {
+  width: 100%; display: block; border-radius: 6px;
+  filter: saturate(0.82);
+  transition: filter 0.3s, transform 0.3s;
+  height: 92px; object-fit: cover; object-position: center;
+}
+.photo-thumb img:hover { filter: saturate(1.05); transform: scale(1.02); }
+
+/* advisor: contain so full faces show */
+.photo-thumb.no-crop img {
+  height: auto;
+  object-fit: contain;
+  background: var(--snow2);
+}
+
+/* ── TICKER ── */
+.awards-ticker {
+  background: var(--accent); color: #fff;
+  padding: 0.5rem 0; overflow: hidden; white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 32s linear infinite;
+  font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  font-family: var(--font);
+}
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* ── SECTIONS ── */
+section { padding: 76px 5%; }
+.section-label {
+  font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 0.45rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.section-label::before { content:''; width: 1.3rem; height: 1px; background: var(--accent); }
+h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 700;
+  color: var(--dark); margin-bottom: 2rem; line-height: 1.2; letter-spacing: -0.015em;
+}
+
+/* ── ABOUT ── */
+#about { background: var(--snow2); }
+.about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: start; }
+.about-text p { color: var(--muted); font-size: 0.91rem; line-height: 1.85; margin-bottom: 0.9rem; }
+.about-details { display: flex; flex-direction: column; gap: 1rem; }
+.detail-block {
+  background: var(--snow3); border-radius: 6px; padding: 0.9rem 1.2rem;
+  border-left: 2px solid var(--accent); transition: transform 0.2s;
+}
+.detail-block:hover { transform: translateX(3px); }
+.detail-block h4 { font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.2rem; }
+.detail-block p { font-size: 0.84rem; color: var(--dark); }
+.detail-block span { font-size: 0.75rem; color: var(--muted); }
+
+/* ── EDUCATION ── */
+#education { background: var(--snow3); }
+.edu-list { display: flex; flex-direction: column; gap: 1rem; }
+.edu-card {
+  background: var(--snow2); border-radius: 8px; padding: 1.6rem 1.8rem;
+  display: grid; grid-template-columns: 90px 1fr; gap: 1.6rem; align-items: start;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.2s;
+}
+.edu-card.visible { opacity: 1; transform: translateY(0); }
+.edu-card:hover { box-shadow: 0 4px 18px rgba(94,129,172,0.1); }
+.edu-year { font-size: 0.68rem; color: var(--accent2); font-weight: 600; letter-spacing: 0.05em; padding-top: 0.15rem; line-height: 1.5; }
+.edu-body h3 { font-size: 0.95rem; font-weight: 600; color: var(--dark); margin-bottom: 0.18rem; }
+.edu-body .inst { font-size: 0.78rem; color: var(--accent); font-weight: 500; margin-bottom: 0.22rem; }
+.edu-body .grade { font-size: 0.73rem; color: var(--muted); margin-bottom: 0.28rem; }
+.edu-body .thesis { font-size: 0.77rem; color: var(--muted); font-style: italic; line-height: 1.55; }
+
+/* ── AWARDS ── */
+#awards { background: var(--snow2); }
+.awards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 0.9rem; }
+.award-card {
+  background: var(--snow3); border-radius: 8px; padding: 1.2rem 1.3rem;
+  border-top: 2px solid var(--accent);
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease, box-shadow 0.2s;
+}
+.award-card.visible { opacity: 1; transform: translateY(0); }
+.award-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(94,129,172,0.1); }
+.award-year { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent2); font-weight: 700; margin-bottom: 0.35rem; }
+.award-card h4 { font-size: 0.85rem; font-weight: 600; color: var(--dark); margin-bottom: 0.3rem; }
+.award-card p { font-size: 0.76rem; color: var(--muted); line-height: 1.6; }
+
+/* ── PUBLICATIONS ── */
+#publications { background: var(--snow3); }
+.pub-tabs { display: flex; gap: 0.4rem; margin-bottom: 1.6rem; flex-wrap: wrap; }
+.tab-btn {
+  padding: 0.38rem 0.9rem; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase;
+  font-weight: 600; border: 1.5px solid var(--snow1); background: var(--snow2);
+  color: var(--muted); border-radius: 3px; cursor: pointer; transition: all 0.2s;
+  font-family: var(--font);
+}
+.tab-btn.active, .tab-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.pub-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.pub-item {
+  background: var(--snow2); border-radius: 6px; padding: 1rem 1.2rem;
+  border-left: 2px solid transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pub-item:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(94,129,172,0.07); }
+.pub-meta { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent2); font-weight: 700; margin-bottom: 0.3rem; }
+.pub-item p { font-size: 0.83rem; color: var(--dark); line-height: 1.57; }
+.pub-journal { font-size: 0.75rem; color: var(--muted); margin-top: 0.22rem; font-style: italic; }
+
+/* ── RESEARCH ── */
+#research { background: var(--snow2); }
+.research-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 0.9rem; }
+.research-card {
+  background: var(--snow3); border-radius: 8px; padding: 1.4rem 1.2rem;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease, box-shadow 0.2s;
+}
+.research-card.visible { opacity: 1; transform: translateY(0); }
+.research-card:hover { transform: translateY(-4px); box-shadow: 0 8px 22px rgba(94,129,172,0.1); }
+.research-icon { font-size: 1.2rem; margin-bottom: 0.6rem; }
+.research-card h4 { font-size: 0.84rem; font-weight: 600; color: var(--dark); margin-bottom: 0.35rem; }
+.research-card p { font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+
+/* ── SERVICE ── */
+#service { background: var(--snow3); }
+.service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.service-block h3 { font-size: 0.96rem; font-weight: 700; color: var(--dark); margin-bottom: 0.9rem; }
+.service-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.service-list li {
+  font-size: 0.81rem; color: var(--muted); line-height: 1.55; padding-left: 1rem; position: relative;
+}
+.service-list li::before { content: '—'; position: absolute; left: 0; color: var(--accent2); font-size: 0.7rem; }
+.service-list li strong { color: var(--dark); }
+
+/* ── CONTACT ── */
+#contact { background: var(--dark); color: var(--snow3); text-align: center; }
+#contact h2 { color: var(--snow3); margin-bottom: 0.7rem; }
+#contact p { color: var(--snow1); max-width: 460px; margin: 0 auto 1.6rem; font-size: 0.88rem; }
+.contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.7rem; }
+.contact-link {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.55rem 1.2rem; border-radius: 3px; text-decoration: none;
+  font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+  transition: all 0.2s; font-family: var(--font);
+}
+.contact-link.email { background: var(--accent); color: #fff; }
+.contact-link.email:hover { background: var(--accent2); }
+.contact-link.outline { border: 1.5px solid rgba(216,222,233,0.35); color: var(--snow2); }
+.contact-link.outline:hover { border-color: var(--accent2); color: var(--accent2); }
+
+footer {
+  background: #1e222a; color: var(--muted);
+  text-align: center; padding: 1.2rem;
+  font-size: 0.68rem; letter-spacing: 0.08em; font-family: var(--font);
+}
+
+@media (max-width: 860px) {
+  #hero { grid-template-columns: 1fr; }
+  .hero-photos { display: none; }
+  .about-grid, .service-grid { grid-template-columns: 1fr; }
+  .hero-summary-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">P. Megh Sainadh</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#service">Service</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ════════ HERO ════════ -->
+<section id="hero">
+  <div class="hero-left">
+
+    <!-- Name row with small circular profile -->
+    <div class="hero-top-row">
+      <div class="profile-circle">
+        <img
+          src="https://media.licdn.com/dms/image/v2/D4D03AQHldc4xXXfXtQ/profile-displayphoto-shrink_800_800/B4DZOiNDbvHcAc-/0/1733593152321?e=1778716800&v=beta&t=xQzxFvhp5eIrhgN7bngJ_QaEi8qI6d-KpQZQm0d52Rw"
+          alt="Megh Sainadh"
+        />
+      </div>
+      <div>
+        <div class="hero-tag">PhD Scholar · IIT Indore · Electrical Engineering</div>
+        <div class="hero-name">Patinavalasa <span>Megh Sainadh</span></div>
+      </div>
+    </div>
+
+    <!-- Rich tagline -->
+    <p class="hero-tagline">
+      Doctoral researcher at IIT Indore (CGPA 9.36/10) specializing in reconfigurable frequency selective surfaces, metamaterials, and electromagnetic wave control — under Dr. Saptarshi Ghosh. IEEE Antennas & Propagation Society Fellow (APSF), Young Scientist awardee at URSI AT-RASC 2024, and author of 10+ peer-reviewed publications in IEEE Transactions, Letters, and international conferences across India, Italy, Spain, and South Korea.
+    </p>
+
+    <!-- Quick pills -->
+    <div class="hero-pills">
+      <span class="pill accent">IEEE APSF Fellow · $5,000</span>
+      <span class="pill">Young Scientist Award 2024</span>
+      <span class="pill">Best Paper — URSI AT-RASC</span>
+      <span class="pill">Featured Article · IEEE TAP</span>
+      <span class="pill">1 Patent Filed</span>
+      <span class="pill">13+ Awards & Grants</span>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Journals</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">14+</span>
+        <span class="stat-label">Conferences</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">9.36</span>
+        <span class="stat-label">PhD CGPA</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Countries</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4+</span>
+        <span class="stat-label">Courses TA'd</span>
+      </div>
+    </div>
+
+    <!-- Summary info cards -->
+    <div class="hero-summary-grid">
+      <div class="sum-card">
+        <div class="sum-card-label">Current Role</div>
+        <div class="sum-card-val">PhD Scholar — Electrical Engineering</div>
+        <div class="sum-card-sub">IIT Indore · 2021–2026</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-card-label">Thesis</div>
+        <div class="sum-card-val">Multifunctional Reconfigurable Frequency Selective Surfaces</div>
+        <div class="sum-card-sub">Supervisor: Dr. Saptarshi Ghosh</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-card-label">Research Areas</div>
+        <div class="sum-card-val">Reconfigurable FSS · Metamaterials · Metasurfaces · Polarization Converters · RIS for 5G/6G</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-card-label">IEEE Service</div>
+        <div class="sum-card-val">Chapter Chair, AP-S Student Branch, IIT Indore</div>
+        <div class="sum-card-sub">Founding Treasurer, IEEE MP Section · 2022–2024</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-card-label">Peer Review</div>
+        <div class="sum-card-val">IEEE AWPL · IEEE Access · Nature Scientific Reports · MAPCON · APSCON</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-card-label">Academic Background</div>
+        <div class="sum-card-val">M.Tech · NIT Surathkal &nbsp;|&nbsp; B.Tech · JNTU Kakinada</div>
+        <div class="sum-card-sub">Electronics & Communication Engineering</div>
+      </div>
+    </div>
+
+    <!-- CTAs -->
+    <div class="hero-ctas">
+      <a href="mailto:patinavalasameghsainadh3@gmail.com" class="btn btn-primary">Get in Touch</a>
+      <a href="#publications" class="btn btn-secondary">Publications</a>
+      <a href="#awards" class="btn btn-secondary">Awards</a>
+      <a href="#research" class="btn btn-secondary">Research</a>
+    </div>
+
+  </div>
+
+  <!-- PHOTO COLUMN — no labels, compact, stacked -->
+  <div class="hero-photos">
+    <!-- Advisor photo: contain so faces aren't cropped -->
+    <div class="photo-thumb no-crop">
+      <img
+        src="https://drive.google.com/thumbnail?id=11uStjAV7RJF9AyZBm8e58jyP6Y-VgYrW&sz=w400"
+        alt=""
+        onerror="this.parentElement.style.display='none';"
+      />
+    </div>
+    <div class="photo-thumb">
+      <img
+        src="https://drive.google.com/thumbnail?id=1viNKOitVYsLpm6osGv2ybAmW6Dzzdfr_&sz=w400"
+        alt=""
+        onerror="this.parentElement.style.display='none';"
+      />
+    </div>
+    <div class="photo-thumb">
+      <img
+        src="https://drive.google.com/thumbnail?id=1epcGBtMA87c2GCBi_HmHz2GFhuSnjwxW&sz=w400"
+        alt=""
+        onerror="this.parentElement.style.display='none';"
+      />
+    </div>
+    <div class="photo-thumb">
+      <img
+        src="https://drive.google.com/thumbnail?id=17Un1H7r78lZ_RL8LncMlAvwStceYDO4M&sz=w400"
+        alt=""
+        onerror="this.parentElement.style.display='none';"
+      />
+    </div>
+    <div class="photo-thumb">
+      <img
+        src="https://drive.google.com/thumbnail?id=1UrOHF9L0sHZCfZML6ogh9kFwG6dgaXA3&sz=w400"
+        alt=""
+        onerror="this.parentElement.style.display='none';"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="awards-ticker">
+  <div class="ticker-inner">
+    &nbsp;&nbsp;&nbsp;★ IEEE APSF Award — $5,000 &nbsp;·&nbsp; ★ Young Scientist Award — URSI AT-RASC 2024 &nbsp;·&nbsp; ★ Best Student Paper ($250) — URSI AT-RASC 2024 &nbsp;·&nbsp; ★ IEEE AP-S C.J. Reddy Travel Grant &nbsp;·&nbsp; ★ Featured Article — IEEE TAP Oct–Dec 2024 &nbsp;·&nbsp; ★ Featured Article — IEEE AWPL 2025 &nbsp;·&nbsp; ★ INSPIRE SHE — Top 1% Class XII &nbsp;·&nbsp; ★ CSIR Travel Grant 2024 &nbsp;·&nbsp; ★ ANRF Travel Grant 2024 &nbsp;·&nbsp; ★ 3MT Finalist — MAPCON 2024 &nbsp;·&nbsp; ★ Institute Scholarship — PhD & M.Tech &nbsp;·&nbsp;
+    &nbsp;&nbsp;&nbsp;★ IEEE APSF Award — $5,000 &nbsp;·&nbsp; ★ Young Scientist Award — URSI AT-RASC 2024 &nbsp;·&nbsp; ★ Best Student Paper ($250) — URSI AT-RASC 2024 &nbsp;·&nbsp; ★ IEEE AP-S C.J. Reddy Travel Grant &nbsp;·&nbsp; ★ Featured Article — IEEE TAP Oct–Dec 2024 &nbsp;·&nbsp; ★ Featured Article — IEEE AWPL 2025 &nbsp;·&nbsp; ★ INSPIRE SHE — Top 1% Class XII &nbsp;·&nbsp; ★ CSIR Travel Grant 2024 &nbsp;·&nbsp; ★ ANRF Travel Grant 2024 &nbsp;·&nbsp; ★ 3MT Finalist — MAPCON 2024 &nbsp;·&nbsp; ★ Institute Scholarship — PhD & M.Tech &nbsp;·&nbsp;
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2>Pioneering Electromagnetic Engineering Research</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Patinavalasa Megh Sainadh is a doctoral researcher at the Indian Institute of Technology (IIT) Indore, pursuing a PhD in Electrical Engineering with a CGPA of 9.36/10. His research, supervised by Dr. Saptarshi Ghosh, centers on multifunctional reconfigurable frequency selective surfaces (FSS) for advanced electromagnetic applications.</p>
+      <p>With an M.Tech from NIT Surathkal and B.Tech from JNTU Kakinada — both in Electronics & Communication Engineering — Megh has developed deep expertise spanning metamaterials, microwave absorbers, reconfigurable intelligent surfaces (RIS), polarization conversion, and EM characterization, including a novel dual-section parallel plate waveguide method for FSS measurement (Indian patent filed).</p>
+      <p>His work appears in IEEE Transactions on Antennas and Propagation, IEEE Antennas and Wireless Propagation Letters, IEEE Microwave and Wireless Technology Letters, Physica Scripta, Frequenz, and AEU, and has been presented at IEEE APS-URSI (Florence), URSI AT-RASC (Gran Canaria), ISAP (Incheon), and MAPCON.</p>
+      <p>A committed academic citizen, he serves as peer reviewer for IEEE journals, has chaired the IEEE AP-S Student Branch Chapter at IIT Indore, co-founded the IEEE Madhya Pradesh Section, and actively mentors undergraduate and master's students in surface and antenna research.</p>
+    </div>
+    <div class="about-details">
+      <div class="detail-block"><h4>Current Position</h4><p>PhD Scholar — Electrical Engineering</p><span>IIT Indore · July 2021 – March 2026</span></div>
+      <div class="detail-block"><h4>Research Focus</h4><p>Reconfigurable FSS, Metamaterials, Metasurfaces, Polarization Converters, RIS for 5G/6G</p></div>
+      <div class="detail-block"><h4>PhD Supervisor</h4><p>Dr. Saptarshi Ghosh</p><span>Department of Electrical Engineering, IIT Indore</span></div>
+      <div class="detail-block"><h4>Contact</h4><p>patinavalasameghsainadh3@gmail.com</p><span>+91-9492543777</span></div>
+      <div class="detail-block"><h4>Academic Profiles</h4><p>LinkedIn · Google Scholar · ResearchGate · Publons</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2>Academic Background</h2>
+  <div class="edu-list">
+    <div class="edu-card">
+      <div class="edu-year">Jul 2021 –<br>Mar 2026</div>
+      <div class="edu-body">
+        <h3>Doctor of Philosophy (PhD) — Electrical Engineering</h3>
+        <div class="inst">Indian Institute of Technology (IIT) Indore, IN</div>
+        <div class="grade">CGPA: 9.36 / 10</div>
+        <div class="thesis">Thesis: Studies on Design and Development of Multifunctional Reconfigurable Frequency Selective Surfaces for Advanced Electromagnetic Applications · Supervisor: Dr. Saptarshi Ghosh</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Jul 2018 –<br>Jul 2020</div>
+      <div class="edu-body">
+        <h3>Master of Technology (M.Tech.) — Electronics & Communication Engineering</h3>
+        <div class="inst">National Institute of Technology (NIT) Surathkal, Karnataka, IN</div>
+        <div class="grade">CGPA: 7.76 / 10</div>
+        <div class="thesis">Thesis: Design and Analysis of Microwave Absorbers and Antennas using Metamaterials · Supervisor: Dr. B. Nagavel</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Oct 2013 –<br>May 2017</div>
+      <div class="edu-body">
+        <h3>Bachelor of Technology (B.Tech.) — Electronics & Communication Engineering</h3>
+        <div class="inst">University College of Engineering, JNTU Kakinada, IN</div>
+        <div class="grade">Score: 71.26%</div>
+        <div class="thesis">Thesis: Design and Implementation of 3 dB Four Section Branch Line Microstrip Coupler · Supervisor: Dr. K. Rama Devi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-label">Awards & Honors</div>
+  <h2>Recognition & Fellowships</h2>
+  <div class="awards-grid">
+    <div class="award-card"><div class="award-year">2025</div><h4>Featured Article — IEEE AWPL</h4><p>Paper on wideband superstrate-loaded metasurface polarization converters featured among top accessed articles in IEEE Antennas and Wireless Propagation Letters.</p></div>
+    <div class="award-card"><div class="award-year">2024</div><h4>Featured Article — IEEE TAP (3 Months)</h4><p>Multifunctional reconfigurable FSS paper featured among top accessed articles in IEEE Transactions on Antennas and Propagation, October–December 2024.</p></div>
+    <div class="award-card"><div class="award-year">2024</div><h4>Best Student Paper Award — 4th Prize ($250)</h4><p>Awarded at 4th URSI AT-RASC, Gran Canaria, Spain, May 2024 for the paper on switchable and tunable multifunctional reconfigurable FSS.</p></div>
+    <div class="award-card"><div class="award-year">2024</div><h4>Young Scientist Award — URSI AT-RASC</h4><p>Selected as a Young Scientist Awardee at the 4th URSI AT-RASC, Gran Canaria, Spain, with travel support of €1,000.</p></div>
+    <div class="award-card"><div class="award-year">2024</div><h4>IEEE AP-S C. J. Reddy Travel Grant</h4><p>Prestigious travel grant for graduate students to attend IEEE APS-URSI Radio Science Meeting and ITNC-USNC Conference, Florence, Italy.</p></div>
+    <div class="award-card"><div class="award-year">2023</div><h4>IEEE APSF Graduate Program Award — $5,000</h4><p>Selected for the IEEE Antennas and Propagation Society Fellowship (APSF) for research on reconfigurable frequency selective surfaces.</p></div>
+    <div class="award-card"><div class="award-year">2024</div><h4>MAPCON 3MT Competition Finalist</h4><p>Shortlisted as a finalist in the inaugural MAPCON Three Minutes Thesis (3MT) competition, Hyderabad, India, December 2024.</p></div>
+    <div class="award-card"><div class="award-year">2024</div><h4>CSIR International Travel Grant</h4><p>Financial support to present at the International Symposium on Antennas and Propagation (ISAP 2024), Incheon, Republic of Korea.</p></div>
+    <div class="award-card"><div class="award-year">2024</div><h4>ANRF International Travel Grant</h4><p>Travel support to present at the IEEE APS-URSI Radio Science Meeting and ITNC-USNC Conference, Florence, Italy.</p></div>
+    <div class="award-card"><div class="award-year">2024</div><h4>IEEE AP-S Chapter Chair Travel Grant — $500</h4><p>Received as Chapter Chair of IEEE AP-S Student Branch Chapter, IIT Indore, for attending MAPCON 2024, Hyderabad.</p></div>
+    <div class="award-card"><div class="award-year">2021 / 2018</div><h4>Ministry of HRD Institute Scholarship</h4><p>Recipient of the Institute Scholarship for both doctoral (PhD) and postgraduate (M.Tech.) studies, awarded by the Ministry of HRD, India.</p></div>
+    <div class="award-card"><div class="award-year">2013</div><h4>INSPIRE Scholarship — SHE</h4><p>National scholarship by Dept. of Science & Technology, Govt. of India, awarded for placement in the top 1% of Class XII Board Examination (BIEAP).</p></div>
+    <div class="award-card"><div class="award-year">2013</div><h4>Central Sector Scheme of Scholarship</h4><p>Provisionally selected for the Central Sector Scheme of Scholarship for College & University Students, based on merit in the Intermediate Public Examination.</p></div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-label">Publications</div>
+  <h2>Research Output</h2>
+  <div class="pub-tabs">
+    <button class="tab-btn active" onclick="showTab('journals', this)">Journals (10)</button>
+    <button class="tab-btn" onclick="showTab('conferences', this)">Conferences (14)</button>
+    <button class="tab-btn" onclick="showTab('under-review', this)">Under Review (3)</button>
+    <button class="tab-btn" onclick="showTab('patents', this)">Patents (1)</button>
+  </div>
+
+  <div class="tab-content active" id="journals">
+    <div class="pub-list">
+      <div class="pub-item"><div class="pub-meta">Early Access · April 2026</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A reconfigurable metasurface for real-time dynamic control of EM wave in microwave systems."</p><div class="pub-journal">IEEE Microwave and Wireless Technology Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">Early Access · March 2026</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A modified parallel plate waveguide for wide-angle characterization of frequency selective surfaces."</p><div class="pub-journal">IEEE Antennas and Wireless Propagation Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">Dec. 2025 · Vol. 24, No. 12, pp. 4735–4739</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "Wideband polarization-insensitive switchable FSS-based rasorber/absorber/transmitter/reflector."</p><div class="pub-journal">IEEE Antennas and Wireless Propagation Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">Oct. 2024 · Vol. 72, No. 10, pp. 7700–7709 · ★ Featured Article Oct–Dec 2024</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A multifunctional reconfigurable frequency-selective surface with simultaneous switching and tuning capability."</p><div class="pub-journal">IEEE Transactions on Antennas and Propagation</div></div>
+      <div class="pub-item"><div class="pub-meta">Jan. 2023 · Vol. 22, No. 1, pp. 164–168</div><p><strong>P. Megh Sainadh</strong>, A. Sharma and S. Ghosh. "Polarization-insensitive absorptive/transmissive reconfigurable frequency selective surface with embedded biasing."</p><div class="pub-journal">IEEE Antennas and Wireless Propagation Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">Sept. 2022 · Vol. 64, No. 9, pp. 1544–1552</div><p><strong>P. Megh Sainadh</strong>, L. Banoth, A. Sharma, KV Srivastava, S. Ghosh. "A frequency selective rasorber with wideband absorption and in-band transmission using resistive ink."</p><div class="pub-journal">Microwave and Optical Technology Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">2025 · Vol. 100, No. 10, p. 105509</div><p>P. Mishra, A. Gouda, <strong>P. Megh Sainadh</strong>, and S. Ghosh. "Wideband high-gain beam-steerable reflectarray for millimeter-wave non-terrestrial networks."</p><div class="pub-journal">Physica Scripta</div></div>
+      <div class="pub-item"><div class="pub-meta">June 2025 · Vol. 24, No. 6, pp. 1337–1341 · ★ Featured Article 2025</div><p>S. Ghosh, <strong>P. Megh Sainadh</strong>, A. Sarkhel, and S. Ghosh. "Wideband superstrate-loaded metasurface-based multifunctional polarization converters."</p><div class="pub-journal">IEEE Antennas and Wireless Propagation Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">2024 · Vol. 78, No. 1–2, pp. 9–20</div><p>L. Dewangan, <strong>P. Megh Sainadh</strong>, J. Acharjee, S. Sandiman, S. Ghosh, N. K. Mishra. "Direction independent broad-band wide angle metamaterial absorber for 'K' band applications."</p><div class="pub-journal">Frequenz</div></div>
+      <div class="pub-item"><div class="pub-meta">2023 · Vol. 170, 154828</div><p>L. Dewangan, <strong>P. Megh Sainadh</strong>, J. Acharjee, S. Yogesh, S. Ghosh, N. K. Mishra. "Broadband metamaterial absorber for stealth applications at K-band."</p><div class="pub-journal">AEU – International Journal of Electronics and Communications</div></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="conferences">
+    <div class="pub-list">
+      <div class="pub-item"><div class="pub-meta">MAPCON 2025 · Kochi, India</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "Oblique incidence analysis of FSS using a dual-section parallel plate waveguide." pp. 1–4.</p></div>
+      <div class="pub-item"><div class="pub-meta">MAPCON 2024 · Hyderabad, India</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A narrowband polarization insensitive multifunctional frequency selective surface." pp. 1–4.</p></div>
+      <div class="pub-item"><div class="pub-meta">ISAP 2024 · Incheon, Korea</div><p><strong>P. Megh Sainadh</strong>, Sneha K. James and S. Ghosh. "A parallel plate waveguide measurement technique for characterizing frequency selective surfaces." pp. 1–2.</p></div>
+      <div class="pub-item"><div class="pub-meta">IEEE AP-S 2024 · Florence, Italy · pp. 263–264</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A polarization-insensitive reconfigurable frequency selective surface switching and tuning among absorption, transmission, and reflection."</p></div>
+      <div class="pub-item"><div class="pub-meta">4th URSI AT-RASC 2024 · Gran Canaria · ★ Best Student Paper Award</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A wideband reconfigurable frequency selective surface switching among transmission, absorption, reflection, and rasorber operations." pp. 1–4.</p></div>
+      <div class="pub-item"><div class="pub-meta">4th URSI AT-RASC 2024 · Gran Canaria · ★ Young Scientist Award</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A switchable and tunable multifunctional reconfigurable frequency selective surface." pp. 1–4.</p></div>
+      <div class="pub-item"><div class="pub-meta">MAPCON 2023 · Ahmedabad, India · pp. 1–5</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "A reconfigurable frequency selective surface switching between absorption, transmission, and reflection, along with frequency tunability."</p></div>
+      <div class="pub-item"><div class="pub-meta">IEEE WAMS 2022 · Rourkela, India · pp. 1–5</div><p><strong>P. Megh Sainadh</strong> and S. Ghosh. "Reconfigurable frequency selective surface switching between absorption and transmission band."</p></div>
+      <div class="pub-item"><div class="pub-meta">NCC 2026 · IIT Hyderabad</div><p>S. Nandi, <strong>P. Megh Sainadh</strong>, V. K. Sutrakar and S. Ghosh. "Polarization-insensitive time-modulated frequency selective surface with asymmetric geometry for radar countermeasures."</p></div>
+      <div class="pub-item"><div class="pub-meta">MAPCON 2025 · Kochi, India</div><p>S. Yadav, M. Aziz, A. Gouda, <strong>P. Megh Sainadh</strong> and S. Ghosh. "Broadband 3D-printed honeycomb absorber integrated on wing structure for RCS reduction." pp. 1–4.</p></div>
+      <div class="pub-item"><div class="pub-meta">MAPCON 2024 · Hyderabad, India</div><p>G. Sricharani, <strong>P. Megh Sainadh</strong>, and S. Ghosh. "A 2-bit reconfigurable intelligent surface with wide beam steering angles." pp. 1–4.</p></div>
+      <div class="pub-item"><div class="pub-meta">IEEE AP-S 2024 · Florence, Italy · pp. 1697–1698</div><p>M. Aziz, A. Gouda, <strong>P. Megh Sainadh</strong>, A. Shukla, and S. Ghosh. "A lightweight flexible microwave absorber using 3-D printed honeycomb structure."</p></div>
+      <div class="pub-item"><div class="pub-meta">MAPCON 2023 · Ahmedabad, India · pp. 1–6</div><p>A. Rastogi, <strong>P. Megh Sainadh</strong>, and S. Ghosh. "A miniaturized polarization-insensitive reconfigurable intelligent surface for beam steering applications."</p></div>
+      <div class="pub-item"><div class="pub-meta">MAPCON 2022 · Bangalore, India · pp. 1388–1392</div><p>A. Rastogi, <strong>P. Megh Sainadh</strong>, and S. Ghosh. "A polarization-insensitive reconfigurable intelligent surface for beam steering applications."</p></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="under-review">
+    <div class="pub-list">
+      <div class="pub-item"><div class="pub-meta">Under Minor Revision</div><p>G. Sricharani, <strong>P. Megh Sainadh</strong> and S. Ghosh. "A compact low-cost reconfigurable intelligent surface for wide-angle beam steering."</p><div class="pub-journal">Microwave and Optical Technology Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">Under Major Revision</div><p>M. Aziz, A. Gouda, <strong>P. Megh Sainadh</strong> and S. Ghosh. "Polarization-insensitive multivariate hybrid metasurfaces for wideband RCS reduction."</p><div class="pub-journal">Microwave and Optical Technology Letters</div></div>
+      <div class="pub-item"><div class="pub-meta">Under Major Revision</div><p>S. Ghosh, <strong>P. Megh Sainadh</strong>, A. Sarkhel, and S. Ghosh. "A metasurface-aided multi-functional polarizer for wideband linear and circular polarization conversion with low RCS."</p><div class="pub-journal">Journal of Applied Physics</div></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="patents">
+    <div class="pub-list">
+      <div class="pub-item"><div class="pub-meta">Indian Patent · Filed December 2025 · Under Review</div><p>S. Ghosh and <strong>P. Megh Sainadh</strong>. "Dual-section parallel plate waveguide for wideband electromagnetic device characterization."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH AREAS -->
+<section id="research">
+  <div class="section-label">Research Areas</div>
+  <h2>Areas of Expertise</h2>
+  <div class="research-grid">
+    <div class="research-card"><div class="research-icon">📡</div><h4>Reconfigurable FSS</h4><p>Multifunctional frequency selective surfaces with simultaneous switching and tuning across absorption, transmission, reflection, and rasorber modes.</p></div>
+    <div class="research-card"><div class="research-icon">🔬</div><h4>Metamaterials & Metasurfaces</h4><p>Periodic artificial structures for anomalous EM response — stealth, RCS reduction, and controlled wave manipulation.</p></div>
+    <div class="research-card"><div class="research-icon">🔄</div><h4>Polarization Conversion</h4><p>Wideband multifunctional polarizers enabling linear-to-circular and cross-polarization conversion with low radar cross-section.</p></div>
+    <div class="research-card"><div class="research-icon">📶</div><h4>Reconfigurable Intelligent Surfaces</h4><p>Compact, polarization-insensitive RIS designs for wide-angle beamsteering in 5G/6G next-generation wireless networks.</p></div>
+    <div class="research-card"><div class="research-icon">🛡️</div><h4>Microwave Absorbers</h4><p>Broadband absorbers using resistive ink, 3D-printed honeycomb structures, and metamaterial unit cells for K-band and stealth.</p></div>
+    <div class="research-card"><div class="research-icon">🧪</div><h4>EM Characterization</h4><p>Novel dual-section parallel plate waveguide technique for wideband oblique incidence characterization of FSS (Indian patent filed).</p></div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section id="service">
+  <div class="section-label">Teaching & Service</div>
+  <h2>Professional Contributions</h2>
+  <div class="service-grid">
+    <div class="service-block">
+      <h3>Teaching Assistantships</h3>
+      <ul class="service-list">
+        <li><strong>Digital Circuits</strong> — IIT Indore (Jul–Nov 2025)</li>
+        <li><strong>Analog Circuits (Course & Lab)</strong> — IIT Indore (Jan 2024–Apr 2025)</li>
+        <li><strong>Electromagnetic Waves</strong> — IIT Indore (Jul 2022–Nov 2024)</li>
+        <li><strong>Basic Electrical and Electronics Engineering</strong> — IIT Indore (Jan–Apr 2022)</li>
+        <li><strong>Analog Electronics Laboratory</strong> — NIT Surathkal (Jan–Mar 2020)</li>
+        <li><strong>RF Circuit Design</strong> — NIT Surathkal (Aug–Nov 2019)</li>
+      </ul>
+      <h3 style="margin-top:1.6rem;">Project Guidance</h3>
+      <ul class="service-list">
+        <li>Adaptive Frequency-Band Detection and Control for Reconfigurable FSS (UG)</li>
+        <li>Reconfigurable Intelligent Surface (RIS) for 6G Applications (UG)</li>
+        <li>Parallel Plate Waveguide Technique for FSS Characteristics Measurement (UG)</li>
+        <li>Microwave Absorber using Deep Neural Network (UG)</li>
+        <li>Time-Modulated Frequency Selective Surfaces (Master's)</li>
+        <li>Multi-Beam Reconfigurable Intelligent Surface Design (Master's)</li>
+      </ul>
+    </div>
+    <div class="service-block">
+      <h3>IEEE Professional Service</h3>
+      <ul class="service-list">
+        <li><strong>Chair</strong>, IEEE AP-S Student Branch Chapter, IIT Indore (Jan–Dec 2024)</li>
+        <li><strong>Founding Treasurer</strong>, IEEE Madhya Pradesh Section AP Society (Oct 2022–Jan 2024)</li>
+        <li><strong>Founding Treasurer</strong>, IEEE AP-S Student Branch Chapter, IIT Indore (Mar 2022–Feb 2024)</li>
+        <li><strong>Treasurer</strong>, IEEE Student Branch, IIT Indore (Nov 2021–Dec 2023)</li>
+      </ul>
+      <h3 style="margin-top:1.6rem;">Peer Review</h3>
+      <ul class="service-list">
+        <li>IEEE Antennas and Wireless Propagation Letters</li>
+        <li>IEEE Access</li>
+        <li>Nature Scientific Reports</li>
+        <li>IEEE MAPCON 2024 · IEEE APSCON 2025</li>
+      </ul>
+      <h3 style="margin-top:1.6rem;">Other Activities</h3>
+      <ul class="service-list">
+        <li><strong>Instructor</strong> — Hands-on Demo on IRS Fabrication, Beyond 5G Workshop, IIT Indore (Dec 2025)</li>
+        <li><strong>Organizing Committee</strong> — RASTAA 2025 Workshop, IIT Indore (Sep 2025)</li>
+        <li><strong>Volunteer LOC</strong> — 41st Astronomical Society of India Meeting, IIT Indore (Mar 2023)</li>
+        <li><strong>Volunteer LOC</strong> — 5th URSI-RCRS 2022, IIT Indore (Dec 2022)</li>
+        <li><strong>Demonstrator</strong> — SERB Karyashala on Microwave & mm-Wave Technologies, IIT Indore (Nov 2022)</li>
+        <li><strong>Top 3 Shortlisted</strong> — PhD Initiative Competition, IEEE WAMS, NIT Rourkela (Jun 2022)</li>
+        <li><strong>Oral Presenter</strong> — Reconfigurable FSS, Research Conclave, IIT Indore (Feb 2022)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="color:var(--accent2); justify-content:center;">Contact</div>
+  <h2>Let's Connect</h2>
+  <p>Open to research collaborations, academic discussions, and speaking engagements. Feel free to reach out.</p>
+  <div class="contact-links">
+    <a href="mailto:patinavalasameghsainadh3@gmail.com" class="contact-link email">✉ Email</a>
+    <a href="tel:+919492543777" class="contact-link outline">+91-9492543777</a>
+    <a href="#" class="contact-link outline">LinkedIn</a>
+    <a href="#" class="contact-link outline">Google Scholar</a>
+    <a href="#" class="contact-link outline">ResearchGate</a>
+    <a href="#" class="contact-link outline">Publons</a>
+  </div>
+</section>
+
+<footer>© 2026 Patinavalasa Megh Sainadh · PhD Scholar, Electrical Engineering · IIT Indore</footer>
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Staggered scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  let delay = 0;
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), delay);
+      delay += 55;
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.07 });
+
+document.querySelectorAll('.award-card, .edu-card, .research-card').forEach(el => observer.observe(el));
+
+// Nav highlight
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : '';
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
